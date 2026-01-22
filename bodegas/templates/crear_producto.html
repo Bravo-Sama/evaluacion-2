@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">Registrar Nuevo Producto</div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label>Nombre del Producto</label>
+                        <input type="text" name="nombre" class="form-control" required placeholder="Ej: Monitor 24 pulgadas">
+                    </div>
+                    <div class="mb-3">
+                        <label>Descripción</label>
+                        <textarea name="descripcion" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label>Stock Inicial</label>
+                        <input type="number" name="stock" class="form-control" required value="0">
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100">Guardar Producto</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

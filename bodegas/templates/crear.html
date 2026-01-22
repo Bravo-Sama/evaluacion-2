@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">Nueva Solicitud</div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label>Bodega:</label>
+                        <select name="bodega" class="form-select" required>
+                            {% for b in bodegas %}
+                                <option value="{{ b.id }}">{{ b.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Producto:</label>
+                        <select name="producto" class="form-select" required>
+                            {% for p in productos %}
+                                <option value="{{ p.id }}">{{ p.nombre }} - (Stock: {{ p.stock }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Cantidad:</label>
+                        <input type="number" name="cantidad" class="form-control" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Enviar Solicitud</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

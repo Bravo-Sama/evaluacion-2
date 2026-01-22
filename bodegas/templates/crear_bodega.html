@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">Registrar Nueva Bodega</div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label>Nombre de la Bodega</label>
+                        <input type="text" name="nombre" class="form-control" required placeholder="Ej: Bodega Sur">
+                    </div>
+                    <div class="mb-3">
+                        <label>Dirección</label>
+                        <input type="text" name="direccion" class="form-control" required placeholder="Ej: Av. Siempre Viva 123">
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Guardar Bodega</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
