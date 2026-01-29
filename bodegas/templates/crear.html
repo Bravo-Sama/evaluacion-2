@@ -20,7 +20,7 @@
                         <label>Producto:</label>
                         <select name="producto" class="form-select" required>
                             {% for p in productos %}
-                                <option value="{{ p.id }}">{{ p.nombre }} - (Stock: {{ p.stock }})</option>
+                                <option value="{{ p.id }}">{{ p.nombre }}</option>
                             {% endfor %}
                         </select>
                     </div>
@@ -28,7 +28,7 @@
                         <label>Cantidad:</label>
                         <input type="number" name="cantidad" class="form-control" min="1" required>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Enviar Solicitud</button>
+                    <button type="submit" class="btn btn-primary w-100">Crear Solicitud</button>
                 </form>
             </div>
         </div>
